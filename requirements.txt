@@ -1,4 +1,3 @@
-streamlit
-numpy
+streamlit==1.68.0
 pandas
-plotly
+requests
