@@ -98,6 +98,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif!important;color:#eef5ea!important}
 </style>""", unsafe_allow_html=True)
 st.title("🚛 CleanRoute Karnataka")
 st.write("The truck goes only where the bins need it.")
+st.markdown("**Made by Raghunandan, CSE 1st Sem**  \nTeam members: Puneeth, Manu, Prabhakar, Pancham")
 
 with st.sidebar:
     city = st.selectbox("City", list(CITIES))
