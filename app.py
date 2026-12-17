@@ -95,10 +95,11 @@ st.markdown("""<style>
 h1,h2,h3{font-family:'Baloo 2',sans-serif!important;color:#eef5ea!important}
 [data-testid="stMetric"]{background:#16302a;border-left:5px solid #f6c12b;border-radius:10px;padding:10px 14px}
 [data-testid="stMetric"] *, label, [data-testid="stSidebar"] p{color:#eef5ea!important}
+.name-highlight{display:inline-block;background:#f6c12b;color:#0f1f1a!important;padding:2px 8px;border-radius:999px;font-weight:800}
 </style>""", unsafe_allow_html=True)
 st.title("🚛 CleanRoute Karnataka")
 st.write("The truck goes only where the bins need it.")
-st.markdown("**Made by Raghunandan, CSE 1st Sem**  \nTeam members: Puneeth, Manu, Prabhakar, Pancham")
+st.markdown("**Made by <span class='name-highlight'>Raghunandan</span>, CSE 1st Sem**<br>Team members: <span class='name-highlight'>Puneeth</span>, <span class='name-highlight'>Manu</span>, <span class='name-highlight'>Prabhakar</span>, <span class='name-highlight'>Pancham</span>", unsafe_allow_html=True)
 
 with st.sidebar:
     city = st.selectbox("City", list(CITIES))
