@@ -101,8 +101,8 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif!important;color:#eef5ea!important}
 st.title("🚛 Smart Delivery of Collected Waste")
 st.write("A smart route that goes only where the bins need collection.")
 st.markdown(
-    "**Made by <span class='name-highlight'>Raghunandan</span>, CSE 1st Sem**"
-    "<br>Team: "
+    "**Made by the team, CSE 1st Sem:** "
+    "<span class='name-highlight'>Raghunandan</span>, "
     "<span class='name-highlight'>Puneeth</span>, "
     "<span class='name-highlight'>Manu</span>, "
     "<span class='name-highlight'>Prabhakar</span>, "
