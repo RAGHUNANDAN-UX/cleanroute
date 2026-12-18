@@ -1,10 +1,11 @@
 """CleanRoute: smart garbage collection on a live Karnataka map."""
 import json, math, heapq
+from datetime import time
 import pandas as pd
 import requests
 import streamlit as st
 
-st.set_page_config(page_title="CleanRoute Karnataka", page_icon="🚛", layout="wide")
+st.set_page_config(page_title="Smart Waste Delivery", page_icon="🚛", layout="wide")
 
 # name: (depot, [(area, lat, lon), ...]). Coordinates are approximate.
 CITIES = {
@@ -97,15 +98,28 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif!important;color:#eef5ea!important}
 [data-testid="stMetric"] *, label, [data-testid="stSidebar"] p{color:#eef5ea!important}
 .name-highlight{display:inline-block;background:#f6c12b;color:#0f1f1a!important;padding:2px 8px;border-radius:999px;font-weight:800}
 </style>""", unsafe_allow_html=True)
-st.title("🚛 CleanRoute Karnataka")
-st.write("The truck goes only where the bins need it.")
-st.markdown("**Made by <span class='name-highlight'>Raghunandan</span>, CSE 1st Sem**<br>Team members: <span class='name-highlight'>Puneeth</span>, <span class='name-highlight'>Manu</span>, <span class='name-highlight'>Prabhakar</span>, <span class='name-highlight'>Pancham</span>", unsafe_allow_html=True)
+st.title("🚛 Smart Delivery of Collected Waste")
+st.write("A smart route that goes only where the bins need collection.")
+st.markdown(
+    "**Made by <span class='name-highlight'>Raghunandan</span>, CSE 1st Sem**"
+    "<br>Team: "
+    "<span class='name-highlight'>Puneeth</span>, "
+    "<span class='name-highlight'>Manu</span>, "
+    "<span class='name-highlight'>Prabhakar</span>, "
+    "<span class='name-highlight'>Pancham</span>",
+    unsafe_allow_html=True,
+)
 
 with st.sidebar:
     city = st.selectbox("City", list(CITIES))
     depot, bins = CITIES[city]
     names = ["Depot"] + [b[0] for b in bins]
-    hour = st.slider("Hours after 6 AM", 0, 12, 2)
+    collection_time = st.time_input(
+        "Collection time",
+        value=time(8, 0),
+        step=1800,
+    )
+    hour = collection_time.hour + collection_time.minute / 60 - 6
     threshold = st.slider("Collect bins above (%)", 40, 90, 70)
     ahead = st.slider("Also collect if full within (hours)", 0, 6, 2)
     reported = st.multiselect("Citizen reports: overflowing", names[1:])
@@ -123,7 +137,7 @@ closed = frozenset(names.index(n) for n in link) if len(link) == 2 else None
 paths = [dijkstra(D, i, closed) for i in range(len(pts))]
 W = [[paths[i][j][0] for j in range(len(pts))] for i in range(len(pts))]
 
-fill = [0] + [min(100, f + r * hour) for f, r in zip(FILL0, RATE)]
+fill = [0] + [max(0, min(100, f + r * hour)) for f, r in zip(FILL0, RATE)]
 for n in reported:
     fill[names.index(n)] = 100
 eta = [0] + [(100 - fill[i]) / RATE[i-1] for i in range(1, len(pts))]
